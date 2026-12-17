@@ -1,0 +1,95 @@
+{
+  "findings": [
+    {
+      "source": "social_accounts",
+      "entity_type": "social_account",
+      "value": "octocat.json",
+      "confidence": 0.75,
+      "timestamp": "2026-12-16T19:31:24.342728+00:00",
+      "metadata": {
+        "source": "hackernews",
+        "display_name": "octocat",
+        "bio": "7",
+        "url": "https://hacker-news.firebaseio.com/v0/user/octocat.json"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "person",
+      "value": "octocat",
+      "confidence": 0.5,
+      "timestamp": "2026-12-16T19:31:24.342742+00:00",
+      "metadata": {
+        "source": "hackernews",
+        "username": "octocat.json",
+        "field": "display_name"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "social_account",
+      "value": "by_username",
+      "confidence": 0.75,
+      "timestamp": "2026-12-16T19:31:24.270352+00:00",
+      "metadata": {
+        "source": "devto",
+        "display_name": "Jose",
+        "bio": "",
+        "url": "https://dev.to/api/users/by_username?url=octocat"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "person",
+      "value": "Jose",
+      "confidence": 0.5,
+      "timestamp": "2026-12-16T19:31:24.270376+00:00",
+      "metadata": {
+        "source": "devto",
+        "username": "by_username",
+        "field": "display_name"
+      }
+    },
+    {
+      "source": "github_user",
+      "entity_type": "username",
+      "value": "octocat",
+      "confidence": 0.95,
+      "timestamp": "2026-12-16T19:31:24.404587+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "github_user",
+      "entity_type": "username",
+      "value": "repo:octocat",
+      "confidence": 0.4,
+      "timestamp": "2026-12-16T19:31:24.404600+00:00",
+      "metadata": {
+        "public_repos": 8
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "octocat.json",
+      "target_entity": "octocat.json",
+      "relation": "has_account",
+      "discovery_source": "social_accounts.hackernews",
+      "timestamp": "2026-12-16T19:31:24.342740+00:00",
+      "entity_type_from": "username",
+      "entity_type_to": "social_account",
+      "confidence": 0.75
+    },
+    {
+      "source_entity": "by_username",
+      "target_entity": "by_username",
+      "relation": "has_account",
+      "discovery_source": "social_accounts.devto",
+      "timestamp": "2026-12-16T19:31:24.270369+00:00",
+      "entity_type_from": "username",
+      "entity_type_to": "social_account",
+      "confidence": 0.75
+    }
+  ],
+  "errors": []
+}

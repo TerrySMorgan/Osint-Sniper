@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "source": "ipinfo",
+      "entity_type": "ip",
+      "value": "8.8.8.8",
+      "confidence": 0.9,
+      "timestamp": "2026-12-15T23:42:48.127298+00:00",
+      "metadata": {}
+    }
+  ],
+  "edges": [],
+  "errors": []
+}

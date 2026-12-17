@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "source": "email_person.gravatar",
+      "entity_type": "person",
+      "value": "reallylinustorvalds",
+      "confidence": 0.85,
+      "timestamp": "2026-12-16T15:01:40.499948+00:00",
+      "metadata": {
+        "source": "gravatar",
+        "email_verified": true
+      }
+    }
+  ],
+  "edges": [],
+  "errors": []
+}

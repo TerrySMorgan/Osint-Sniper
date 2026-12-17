@@ -1,0 +1,32 @@
+{
+  "findings": [
+    {
+      "source": "ipinfo",
+      "entity_type": "ip",
+      "value": "8.8.8.8",
+      "confidence": 0.95,
+      "timestamp": "2026-12-15T20:18:03.904090+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "ipinfo",
+      "entity_type": "email",
+      "value": "8.8.8.8-admin",
+      "confidence": 0.3,
+      "timestamp": "2026-12-15T20:18:03.904109+00:00",
+      "metadata": {
+        "context": "company-name-as-email"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "8.8.8.8",
+      "target_entity": "[38.0088,-122.1175] Mountain View",
+      "relation": "located_in",
+      "discovery_source": "ipinfo",
+      "timestamp": "2026-12-15T20:18:03.904136+00:00"
+    }
+  ],
+  "errors": []
+}

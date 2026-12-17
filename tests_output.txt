@@ -1,0 +1,195 @@
+﻿python : C:\Users\dishs\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:19
++ cd C:\osint-tool; python -m pytest tests/ -v --tb=short 2>&1 | Out-Fi ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\dishs\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of 
+pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture 
+loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: 
+"function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\dishs\AppData\Local\Python\pythoncore-3.15-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\osint-tool
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 62 items
+
+tests/test_base_module.py::TestModuleProperties::test_slug PASSED        [  1%]
+tests/test_base_module.py::TestModuleProperties::test_supported_types PASSED [  3%]
+tests/test_base_module.py::TestCachedOrMiss::test_cache_hit_returns_payload PASSED [  4%]
+tests/test_base_module.py::TestCachedOrMiss::test_cache_miss_returns_none PASSED [  6%]
+tests/test_base_module.py::TestHit::test_hit_raises_on_non_2xx PASSED    [  8%]
+tests/test_base_module.py::TestHit::test_hit_returns_response_on_200 PASSED [  9%]
+tests/test_cache.py::TestMakeResultKey::test_returns_16_hex_chars PASSED [ 11%]
+tests/test_cache.py::TestMakeResultKey::test_deterministic PASSED        [ 12%]
+tests/test_cache.py::TestMakeResultKey::test_different_params_give_different_keys PASSED [ 14%]
+tests/test_cache.py::TestCacheStoreGet::test_set_and_get PASSED          [ 16%]
+tests/test_cache.py::TestCacheStoreGet::test_get_miss_returns_none PASSED [ 17%]
+tests/test_cache.py::TestCacheStoreGet::test_overwrite_updates_payload PASSED [ 19%]
+tests/test_cache.py::TestTTLExpiry::test_key_exists_within_ttl PASSED    [ 20%]
+tests/test_cache.py::TestTTLExpiry::test_key_expired_returns_none PASSED [ 22%]
+tests/test_cache.py::TestRefreshKey::test_refresh_extends_expiry FAILED  [ 24%]
+tests/test_cache.py::TestRefreshAll::test_refresh_all_sets_now FAILED    [ 25%]
+tests/test_cache.py::TestEntityStorage::test_store_entity_returns_id PASSED [ 27%]
+tests/test_cache.py::TestEntityStorage::test_upsert_entity_returns_id PASSED [ 29%]
+tests/test_cache.py::TestEdges::test_store_edge FAILED                   [ 30%]
+tests/test_cache.py::TestEdges::test_store_edge_missing_ids PASSED       [ 32%]
+tests/test_cache.py::TestQueryPivots::test_empty_target PASSED           [ 33%]
+tests/test_engine.py::TestModuleRegistry::test_default_modules_registered PASSED [ 35%]
+tests/test_engine.py::TestModuleRegistry::test_load_resolves_env_vars PASSED [ 37%]
+tests/test_engine.py::TestModuleRegistry::test_can_handle_module_ip PASSED [ 38%]
+tests/test_engine.py::TestModuleRegistry::test_can_handle_username_false PASSED [ 40%]
+tests/test_engine.py::TestScanEngineLifecycle::test_engine_start_stop PASSED [ 41%]
+tests/test_engine.py::TestScanEngineLifecycle::test_engine_modules_loaded PASSED [ 43%]
+tests/test_engine.py::TestScanEngineRun::test_run_ip_returns_results PASSED [ 45%]
+tests/test_engine.py::TestScanEngineRun::test_run_caches_findings PASSED [ 46%]
+tests/test_engine.py::TestErrorHandling::test_timeout_logs_error PASSED  [ 48%]
+tests/test_engine.py::TestConcurrency::test_concurrent_modules_semaphore PASSED [ 50%]
+tests/test_github_user.py::TestGithubUserProbe::test_probe_returns_username_finding PASSED [ 51%]
+tests/test_github_user.py::TestGithubUserProbe::test_probe_email_finding FAILED [ 53%]
+tests/test_github_user.py::TestGithubUserProbe::test_probe_email_edge FAILED [ 54%]
+tests/test_github_user.py::TestGithubUserProbe::test_probe_repo_finding FAILED [ 56%]
+tests/test_github_user.py::TestGithubUserProbe::test_probe_stores_cache PASSED [ 58%]
+tests/test_github_user.py::TestGithubUserCachedMiss::test_cached_probe_returns_login PASSED [ 59%]
+tests/test_ipinfo.py::TestIpinfoProbe::test_probe_returns_findings_and_edge FAILED [ 61%]
+tests/test_ipinfo.py::TestIpinfoProbe::test_probe_missing_company_default_email FAILED [ 62%]
+tests/test_ipinfo.py::TestIpinfoProbe::test_probe_caches_response PASSED [ 64%]
+tests/test_ipinfo.py::TestIpinfoCachedMiss::test_cached_probe_reuses_result PASSED [ 66%]
+tests/test_models.py::TestFinding::test_finding_default_timestamp PASSED [ 67%]
+tests/test_models.py::TestFinding::test_finding_confidence_clamped_to_zero PASSED [ 69%]
+tests/test_models.py::TestFinding::test_finding_confidence_clamped_to_one PASSED [ 70%]
+tests/test_models.py::TestFinding::test_finding_confidence_default_is_point_five PASSED [ 72%]
+tests/test_models.py::TestFinding::test_finding_metadata_default_empty PASSED [ 74%]
+tests/test_models.py::TestFinding::test_finding_to_dict_includes_source PASSED [ 75%]
+tests/test_models.py::TestFinding::test_finding_to_json_serializable PASSED [ 77%]
+tests/test_models.py::TestFinding::test_finding_invalid_confidence_type_raises PASSED [ 79%]
+tests/test_models.py::TestEdge::test_edge_default_timestamp PASSED       [ 80%]
+tests/test_models.py::TestEdge::test_to_dict_returns_expected_keys PASSED [ 82%]
+tests/test_models.py::TestEdge::test_to_json_round_trip PASSED           [ 83%]
+tests/test_models.py::TestResultsCollector::test_empty_initial_state PASSED [ 85%]
+tests/test_models.py::TestResultsCollector::test_accumulate_findings_and_errors PASSED [ 87%]
+tests/test_models.py::TestResultsCollector::test_accumulate_edges PASSED [ 88%]
+tests/test_virus_total.py::TestPortScanResultParsing::test_valid_parsed_result FAILED [ 90%]
+tests/test_virus_total.py::TestPortScanResultParsing::test_empty_parsed_result FAILED [ 91%]
+tests/test_virus_total.py::TestVirusTotalProbe::test_probe_ip_returns_findings FAILED [ 93%]
+tests/test_virus_total.py::TestVirusTotalProbe::test_probe_ip_caches_response FAILED [ 95%]
+tests/test_virus_total.py::TestProbeDomain::test_probe_domain_with_subdomains FAILED [ 96%]
+tests/test_virus_total.py::TestProbeDomain::test_probe_domain_stores_edges FAILED [ 98%]
+tests/test_virus_total.py::TestVirusTotalCachedMiss::test_cached_probe_returns_finding FAILED [100%]
+
+================================== FAILURES ===================================
+_________________ TestRefreshKey.test_refresh_extends_expiry __________________
+tests\test_cache.py:87: in test_refresh_extends_expiry
+    assert cache.get("mod", EntityType.IP, "1.2.3.4", "rk") == {"v": 1}
+E   AssertionError: assert None == {'v': 1}
+E    +  where None = get('mod', <EntityType.IP: 'ip'>, '1.2.3.4', 'rk')
+E    +    where get = <src.osint_sniper.cache.CacheLayer object at 0x0000019957C126C0>.get
+E    +    and   <EntityType.IP: 'ip'> = EntityType.IP
+__________________ TestRefreshAll.test_refresh_all_sets_now ___________________
+tests\test_cache.py:97: in test_refresh_all_sets_now
+    assert cache.get("mod", EntityType.IP, "1.2.3.4", "rk") == {"v": 1}
+E   AssertionError: assert None == {'v': 1}
+E    +  where None = get('mod', <EntityType.IP: 'ip'>, '1.2.3.4', 'rk')
+E    +    where get = <src.osint_sniper.cache.CacheLayer object at 0x0000019957C13020>.get
+E    +    and   <EntityType.IP: 'ip'> = EntityType.IP
+__________________________ TestEdges.test_store_edge __________________________
+tests\test_cache.py:131: in test_store_edge
+    assert len(pivots["edges"]) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+________________ TestGithubUserProbe.test_probe_email_finding _________________
+tests\test_github_user.py:38: in test_probe_email_finding
+    assert email_finding is not None
+E   assert None is not None
+__________________ TestGithubUserProbe.test_probe_email_edge __________________
+tests\test_github_user.py:46: in test_probe_email_edge
+    assert edge is not None
+E   assert None is not None
+_________________ TestGithubUserProbe.test_probe_repo_finding _________________
+tests\test_github_user.py:53: in test_probe_repo_finding
+    assert repo_finding is not None
+E   assert None is not None
+____________ TestIpinfoProbe.test_probe_returns_findings_and_edge _____________
+tests\test_ipinfo.py:29: in test_probe_returns_findings_and_edge
+    findings, edges = await mod.probe("8.8.8.8", EntityType.IP, client, CacheLayer())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\osint_sniper\modules\ipinfo.py:23: in probe
+    return [Finding(source=self.slug, entity_type=EntityType.IP, value=cached["ip"], confidence=0.9)], []
+                                                                       ^^^^^^^^^^^^
+E   KeyError: 'ip'
+__________ TestIpinfoProbe.test_probe_missing_company_default_email ___________
+tests\test_ipinfo.py:39: in test_probe_missing_company_default_email
+    findings, _ = await mod.probe("8.8.8.8", EntityType.IP, client, CacheLayer())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\osint_sniper\modules\ipinfo.py:23: in probe
+    return [Finding(source=self.slug, entity_type=EntityType.IP, value=cached["ip"], confidence=0.9)], []
+                                                                       ^^^^^^^^^^^^
+E   KeyError: 'ip'
+_____________ TestPortScanResultParsing.test_valid_parsed_result ______________
+tests\test_virus_total.py:32: in test_valid_parsed_result
+    findings, edges = VirusTotalModule.parse_port_scan_result(result)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'VirusTotalModule' has no attribute 'parse_port_scan_result'
+_____________ TestPortScanResultParsing.test_empty_parsed_result ______________
+tests\test_virus_total.py:36: in test_empty_parsed_result
+    findings, edges = VirusTotalModule.parse_port_scan_result({})
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'VirusTotalModule' has no attribute 'parse_port_scan_result'
+_____________ TestVirusTotalProbe.test_probe_ip_returns_findings ______________
+tests\test_virus_total.py:60: in test_probe_ip_returns_findings
+    assert len(findings) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+______________ TestVirusTotalProbe.test_probe_ip_caches_response ______________
+tests\test_virus_total.py:68: in test_probe_ip_caches_response
+    assert cached is not None
+E   assert None is not None
+______________ TestProbeDomain.test_probe_domain_with_subdomains ______________
+tests\test_virus_total.py:84: in test_probe_domain_with_subdomains
+    assert len(findings) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_______________ TestProbeDomain.test_probe_domain_stores_edges ________________
+tests\test_virus_total.py:96: in test_probe_domain_stores_edges
+    assert any(e.relation == "resolved_to" for e in edges)
+E   assert False
+E    +  where False = any(<generator object TestProbeDomain.test_probe_domain_stores_edges.<locals>.<genexpr> at 0x0000019957C1AC00>)
+_________ TestVirusTotalCachedMiss.test_cached_probe_returns_finding __________
+tests\test_virus_total.py:108: in test_cached_probe_returns_finding
+    assert len(findings) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+============================== warnings summary ===============================
+tests/test_base_module.py::TestModuleProperties::test_slug
+  C:\Users\dishs\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\pytest_asyncio\plugin.py:926: PytestDeprecationWarning: Overriding the "event_loop_policy" fixture is deprecated and will be removed in a future version of pytest-asyncio. Use the "pytest_asyncio_loop_factories" hook to customize event loop creation.
+    warnings.warn(
+
+tests/test_base_module.py::TestModuleProperties::test_slug
+  C:\osint-tool\tests\conftest.py:20: DeprecationWarning: 'asyncio.DefaultEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+    return asyncio.DefaultEventLoopPolicy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_cache.py::TestRefreshKey::test_refresh_extends_expiry - Ass...
+FAILED tests/test_cache.py::TestRefreshAll::test_refresh_all_sets_now - Asser...
+FAILED tests/test_cache.py::TestEdges::test_store_edge - assert 0 >= 1
+FAILED tests/test_github_user.py::TestGithubUserProbe::test_probe_email_finding
+FAILED tests/test_github_user.py::TestGithubUserProbe::test_probe_email_edge
+FAILED tests/test_github_user.py::TestGithubUserProbe::test_probe_repo_finding
+FAILED tests/test_ipinfo.py::TestIpinfoProbe::test_probe_returns_findings_and_edge
+FAILED tests/test_ipinfo.py::TestIpinfoProbe::test_probe_missing_company_default_email
+FAILED tests/test_virus_total.py::TestPortScanResultParsing::test_valid_parsed_result
+FAILED tests/test_virus_total.py::TestPortScanResultParsing::test_empty_parsed_result
+FAILED tests/test_virus_total.py::TestVirusTotalProbe::test_probe_ip_returns_findings
+FAILED tests/test_virus_total.py::TestVirusTotalProbe::test_probe_ip_caches_response
+FAILED tests/test_virus_total.py::TestProbeDomain::test_probe_domain_with_subdomains
+FAILED tests/test_virus_total.py::TestProbeDomain::test_probe_domain_stores_edges
+FAILED tests/test_virus_total.py::TestVirusTotalCachedMiss::test_cached_probe_returns_finding
+================== 15 failed, 47 passed, 2 warnings in 3.88s ==================

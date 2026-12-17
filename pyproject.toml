@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "osint-sniper"
+version = "1.0.0"
+description = "Passive OSINT Aggregator — modular, async fan-out for ip/email/domain/username targets"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "httpx",
+    "typer",
+    "rich",
+    "python-dotenv",
+    "dnspython",
+]
+
+[project.scripts]
+osintsniper = "osint_sniper.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

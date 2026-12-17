@@ -1,0 +1,34 @@
+{
+  "findings": [
+    {
+      "source": "ipinfo",
+      "entity_type": "ip",
+      "value": "1.2.3.4",
+      "confidence": 0.95,
+      "timestamp": "2026-12-15T20:09:39.156157+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "ipinfo",
+      "entity_type": "email",
+      "value": "1.2.3.4-admin",
+      "confidence": 0.3,
+      "timestamp": "2026-12-15T20:09:39.156163+00:00",
+      "metadata": {
+        "context": "company-name-as-email"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "1.2.3.4",
+      "target_entity": "[-33.8678,151.2073] Sydney",
+      "relation": "located_in",
+      "discovery_source": "ipinfo",
+      "timestamp": "2026-12-15T20:09:39.156166+00:00"
+    }
+  ],
+  "errors": [
+    "[red]\\[timeout][/]slow_mod \u2014 timeout after 1s"
+  ]
+}

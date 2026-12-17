@@ -1,0 +1,23 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Runtime cache, scan outputs, and secrets
+.cache/
+output/
+*.db
+.env
+.osintsniper.key
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,40 @@
+{
+  "findings": [
+    {
+      "source": "email_person.gravatar",
+      "entity_type": "person",
+      "value": "reallylinustorvalds",
+      "confidence": 0.85,
+      "timestamp": "2026-12-16T19:59:07.684646+00:00",
+      "metadata": {
+        "source": "gravatar",
+        "email_verified": true
+      }
+    },
+    {
+      "source": "email_person.gravatar",
+      "entity_type": "username",
+      "value": "reallylinustorvalds",
+      "confidence": 0.8,
+      "timestamp": "2026-12-16T19:59:07.684658+00:00",
+      "metadata": {
+        "source": "gravatar",
+        "email": "torvalds@linux-foundation.org",
+        "email_verified": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "torvalds@linux-foundation.org",
+      "target_entity": "reallylinustorvalds",
+      "relation": "has_account",
+      "discovery_source": "email_person.gravatar",
+      "timestamp": "2026-12-16T19:59:07.684664+00:00",
+      "entity_type_from": "email",
+      "entity_type_to": "username",
+      "confidence": 0.8
+    }
+  ],
+  "errors": []
+}

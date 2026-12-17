@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "source": "ipinfo",
+      "entity_type": "ip",
+      "value": "8.8.8.8",
+      "confidence": 0.9,
+      "timestamp": "2026-12-17T01:26:06.914822+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "virus_total",
+      "entity_type": "ip",
+      "value": "8.8.8.8",
+      "confidence": 0.0,
+      "timestamp": "2026-12-17T01:26:07.499170+00:00",
+      "metadata": {
+        "vt_score": 0,
+        "total_engines": 92
+      }
+    }
+  ],
+  "edges": [],
+  "errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "findings": [
+    {
+      "source": "ipinfo",
+      "entity_type": "ip",
+      "value": "5.6.7.8",
+      "confidence": 0.95,
+      "timestamp": "2026-12-15T20:01:16.989252+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "ipinfo",
+      "entity_type": "email",
+      "value": "5.6.7.8-admin",
+      "confidence": 0.3,
+      "timestamp": "2026-12-15T20:01:16.989259+00:00",
+      "metadata": {
+        "context": "company-name-as-email"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "5.6.7.8",
+      "target_entity": "[50.1155,8.6842] Frankfurt am Main",
+      "relation": "located_in",
+      "discovery_source": "ipinfo",
+      "timestamp": "2026-12-15T20:01:16.989264+00:00"
+    }
+  ],
+  "errors": []
+}

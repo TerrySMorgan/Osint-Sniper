@@ -1,0 +1,87 @@
+{
+  "findings": [
+    {
+      "source": "github_user",
+      "entity_type": "username",
+      "value": "octocat",
+      "confidence": 0.95,
+      "timestamp": "2026-12-16T22:37:16.726474+00:00",
+      "metadata": {}
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "social_account",
+      "value": "hackernews:octocat",
+      "confidence": 0.75,
+      "timestamp": "2026-12-16T22:37:16.751164+00:00",
+      "metadata": {
+        "source": "hackernews",
+        "username": "octocat",
+        "display_name": "octocat",
+        "bio": "7",
+        "endpoint": "https://hacker-news.firebaseio.com/v0/user/octocat.json"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "person",
+      "value": "octocat",
+      "confidence": 0.5,
+      "timestamp": "2026-12-16T22:37:16.751183+00:00",
+      "metadata": {
+        "source": "hackernews",
+        "username": "octocat",
+        "field": "display_name"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "social_account",
+      "value": "devto:octocat",
+      "confidence": 0.75,
+      "timestamp": "2026-12-16T22:37:16.754153+00:00",
+      "metadata": {
+        "source": "devto",
+        "username": "octocat",
+        "display_name": "Jose",
+        "bio": "",
+        "endpoint": "https://dev.to/api/users/by_username?url=octocat"
+      }
+    },
+    {
+      "source": "social_accounts",
+      "entity_type": "person",
+      "value": "Jose",
+      "confidence": 0.5,
+      "timestamp": "2026-12-16T22:37:16.754170+00:00",
+      "metadata": {
+        "source": "devto",
+        "username": "octocat",
+        "field": "display_name"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_entity": "octocat",
+      "target_entity": "hackernews:octocat",
+      "relation": "has_account",
+      "discovery_source": "social_accounts.hackernews",
+      "timestamp": "2026-12-16T22:37:16.751178+00:00",
+      "entity_type_from": "username",
+      "entity_type_to": "social_account",
+      "confidence": 0.75
+    },
+    {
+      "source_entity": "octocat",
+      "target_entity": "devto:octocat",
+      "relation": "has_account",
+      "discovery_source": "social_accounts.devto",
+      "timestamp": "2026-12-16T22:37:16.754166+00:00",
+      "entity_type_from": "username",
+      "entity_type_to": "social_account",
+      "confidence": 0.75
+    }
+  ],
+  "errors": []
+}
